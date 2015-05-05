@@ -2,6 +2,7 @@
 * [[Home]]
 * [[Architecture]]
 * [[Data Models]]
+* [[Features]]
 * [[Release Notes and Roadmap]]
 * [[Who is using HPG Big Data]]
 * [[About]]
