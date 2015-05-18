@@ -1,3 +1,4 @@
 Welcome to the HPG BigData wiki!
 
-During the last years the advances of high-throughput technologies in biology have produced an unprecedented growth of data size in biological data.
+
+**Note**:  This is young project, during the first month we have focused on implementing some functionality and design the project. Now, and during the next days, we are improving the documentation and the project.
