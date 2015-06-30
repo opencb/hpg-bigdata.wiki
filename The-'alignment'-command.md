@@ -27,86 +27,139 @@ Converts BAM files to different big data formats such as Avro and Parquet accord
 
 Hadoop scenario:
 
-    $ build/bin/hpg-bigdata.sh sequence convert -h
+    $ build/bin/hpg-bigdata.sh alignment convert -h
     
-    Usage:   hpg-bigdata.sh sequence convert [options]
+    Usage:   hpg-bigdata.sh alignment convert [options]
     
     Options:
-          -x, --compression    STRING     Accepted values: snappy, deflate, bzip2, xz, null. Default: snappy [snappy]
+        * -i, --input          STRING     HDFS input file in BAM format [null]
+              --to-parquet                To save the output file in Parquet format [false]
           -L, --log-level      STRING     Set the level log, values: debug, info, warning, error, fatal [info]
+        * -o, --output         STRING     HDFS output file to store the BAM alignments according to the GA4GH/Avro model [null]
           -h, --help                      This parameter prints this help [false]
               --conf           STRING     Set the configuration file [null]
           -v, --verbose        BOOLEAN    This parameter set the level of the logging [false]
-        * -i, --input          STRING     HDFS input file in FastQ format [null]
-        * -o, --output         STRING     HDFS output file to store the FastQ sequences according to the GA4GH/Avro model [null]
+          -x, --compression    STRING     Accepted values: snappy, deflate, bzip2, xz, null. Default: snappy [snappy]
 
 Example:
 
     $ hadoop fs -mkdir /test
-    $ hadoop fs -copyFromLocal build/data/test.fq /test
+    $ hadoop fs -copyFromLocal build/data/test.bam /test
     $ hadoop fs -ls /test
     Found 1 items
-    -rw-r--r--   1 jtarraga supergroup      29290 2015-06-30 15:52 /test/test.fq
+    -rw-r--r--   1 jtarraga supergroup      11755 2015-06-30 16:32 /test/test.bam
     $ hadoop fs -mkdir /out
-    $ build/bin/hpg-bigdata.sh sequence convert -i /test/test.fq -o /out/test.fq.avro
+    $ build/bin/hpg-bigdata.sh alignment convert -i /test/test.bam -o /out/test.bam.avro --to-parquet
     ...
     ...
-    $ hadoop fs -ls /out/test.fq.avro
-    Found 2 items
-    -rw-r--r--   1 jtarraga supergroup          0 2015-06-30 15:54 /out/test.fq.avro/_SUCCESS
-    -rw-r--r--   1 jtarraga supergroup       9912 2015-06-30 15:54 /out/test.fq.avro/part-r-00000.avro
+    $ hadoop fs -ls /out/test.bam.avro
+    Found 4 items
+    -rw-r--r--   1 jtarraga supergroup          0 2015-06-30 16:33 /out/test.bam.avro/_SUCCESS
+    -rw-r--r--   1 jtarraga supergroup      32608 2015-06-30 16:33 /out/test.bam.avro/part-r-00000.avro
+    -rw-r--r--   1 jtarraga supergroup        552 2015-06-30 16:33 /out/test.bam.avro/part-r-00000.avro.header
+    drwxr-xr-x   - jtarraga supergroup          0 2015-06-30 16:33 /out/test.bam.avro/to-parquet
+    $ hadoop fs -ls /out/test.bam.avro/to-parquet
+    Found 4 items
+    -rw-r--r--   1 jtarraga supergroup          0 2015-06-30 16:33 /out/test.bam.avro/to-parquet/_SUCCESS
+    -rw-r--r--   1 jtarraga supergroup      16217 2015-06-30 16:33 /out/test.bam.avro/to-parquet/_common_metadata
+    -rw-r--r--   1 jtarraga supergroup      21021 2015-06-30 16:33 /out/test.bam.avro/to-parquet/_metadata
+    -rw-r--r--   1 jtarraga supergroup      37268 2015-06-30 16:33 /out/test.bam.avro/to-parquet/part-m-00000.snappy.parquet
 
 
 Local scenario:
 
-    $ build/bin/hpg-bigdata-local.sh sequence convert -h
+    $ build/bin/hpg-bigdata-local.sh alignment convert -h
     
-    Usage:   hpg-bigdata-local.sh sequence convert [options]
+    Usage:   hpg-bigdata-local.sh alignment convert [options]
     
     Options:
-          --conf           STRING     Set the configuration file [null]
-      -x, --compression    STRING     Accepted values: snappy, deflate, bzip2, xz, null. Default: snappy [snappy]
-      -v, --verbose        BOOLEAN    This parameter set the level of the logging [false]
-      -h, --help                      This parameter prints this help [false]
-    * -i, --input          STRING     Local input file in FastQ format [null]
-      -L, --log-level      STRING     Set the level log, values: debug, info, warning, error, fatal [info]
-    * -o, --output         STRING     Local output file to store the FastQ sequences according to the GA4GH/Avro model [null]
+              --conf           STRING     Set the configuration file [null]
+          -x, --compression    STRING     Accepted values: snappy, deflate, bzip2, xz. Default: snappy [snappy]
+          -v, --verbose        BOOLEAN    This parameter set the level of the logging [false]
+          -h, --help                      This parameter prints this help [false]
+        * -i, --input          STRING     Local input file in BAM format [null]
+          -L, --log-level      STRING     Set the level log, values: debug, info, warning, error, fatal [info]
+              --to-bam                    Convert back to BAM fomat. In this case, the input file has to be  saved in the GA4GH/Avro model, and the output file will be in BAM format [false]
+        * -o, --output         STRING     Local output file to store the BAM alignments according to the GA4GH/Avro model [null]
+
 
 Example:
 
     $ mkdir /tmp/out
-    $ build/bin/hpg-bigdata-local.sh sequence convert -i build/data/test.fq -o /tmp/out/test.fq.avro
-    $ ls -ltr /tmp/out/test.fq.avro 
-    -rw-rw-r-- 1 jtarraga jtarraga 9924 jun 30 16:00 /tmp/out/test.fq.avro
+    $ build/bin/hpg-bigdata-local.sh alignment convert -i build/data/test.bam -o /tmp/out/test.bam.avro
+    $ ls -ltr /tmp/out/test.bam.avro 
+    -rw-rw-r-- 1 jtarraga jtarraga 20348 jun 30 16:37 /tmp/out/test.bam.avro
 
+In a local scenario, you can convert back to bam from avro, using the _--to-bam_ option:
+
+    $ build/bin/hpg-bigdata-local.sh alignment convert -i /tmp/out/test.bam.avro -o /tmp/out/test.bam.avro.bam --to-bam
+    $ ls -lt build/data/test.bam /tmp/out/test.bam.avro.bam
+    -rw-rw-r-- 1 jtarraga jtarraga 11779 jun 30 16:39 /tmp/out/test.bam.avro.bam
+    -rw-rw-r-- 1 jtarraga jtarraga 11755 jun 30 15:29 build/data/test.bam
 
 
 ##### Sub-command: _stats_
 
 Hadoop scenario:
 
-    $ build/bin/hpg-bigdata.sh sequence stats -h
-
-    Usage:   hpg-bigdata.sh sequence stats [options]
+    $ build/bin/hpg-bigdata.sh alignment stats -h
+    
+    Usage:   hpg-bigdata.sh alignment stats [options]
     
     Options:
         * -o, --output         STRING     Local output directory to save stats results in JSON format  [null]
-        * -i, --input          STRING     HDFS input file containing the FastQ sequences stored according to the GA4GH/Avro model) [null]
           -L, --log-level      STRING     Set the level log, values: debug, info, warning, error, fatal [info]
           -h, --help                      This parameter prints this help [false]
               --conf           STRING     Set the configuration file [null]
-          -k, --kmers          INTEGER    Compute k-mers (according to the indicated length) [0]
-          -v, --verbose        BOOLEAN    This parameter set the level of the logging [false]
+        * -i, --input          STRING     HDFS input file containing alignments stored accordin
 
 Example:
 
-    $ mkdir /tmp/out-fastq-stats
-    $ build/bin/hpg-bigdata.sh sequence stats -i /out/test.fq.avro/part-r-00000.avro -o /tmp/out-fastq-stats/ --kmers 7
+    $ mkdir /tmp/out-bam-stats
+    $ build/bin/hpg-bigdata.sh alignment stats -i /out/test.bam.avro/part-r-00000.avro -o /tmp/out-bam-stats/
     ...
     ...
-    $ ls -ltr /tmp/out-fastq-stats/
+    $ ls -ltr /tmp/out-bam-stats/
     total 8
-    -rw-r--r-- 1 jtarraga jtarraga 5813 jun 30 16:07 stats.json
-    $ cat /tmp/out-fastq-stats/stats.json 
-    {"num_reads": 100, "num_A": 3662, "num_T": 3756, "num_G": 2567, "num_C": ...
+    -rw-r--r-- 1 jtarraga jtarraga 4562 jun 30 16:43 stats.json
+    $ cat /tmp/out-bam-stats/stats.json 
+    {"num_mapped": 176, "num_unmapped": 0, "num_paired": 176, "num_mapped_first": 88, "num_mapped_second": 88, "num_mismatches": 151, "nu...
     ...
+
+
+##### Sub-command: _depth_
+
+Hadoop scenario:
+
+    $ build/bin/hpg-bigdata.sh alignment depth -h
+    
+    Usage:   hpg-bigdata.sh alignment depth [options]
+    
+    Options:
+        * -o, --output         STRING     Local output directory to save stats results in a text file  [null]
+          -L, --log-level      STRING     Set the level log, values: debug, info, warning, error, fatal [info]
+          -h, --help                      This parameter prints this help [false]
+              --conf           STRING     Set the configuration file [null]
+        * -i, --input          STRING     HDFS input file containing alignments stored accordin
+
+Example:
+
+    $ mkdir /tmp/out-bam-depth
+    $ build/bin/hpg-bigdata.sh alignment depth -i /out/test.bam.avro/part-r-00000.avro -o /tmp/out-bam-depth/
+    ...
+    ...
+    $ ls -ltr /tmp/out-bam-depth/
+    total 5088
+    -rw-r--r-- 1 jtarraga jtarraga 5208096 jun 30 16:47 depth.txt
+    $ head /tmp/out-bam-depth/depth.txt
+    1	2080000	0
+    1	2080001	0
+    1	2080002	0
+    1	2080003	0
+    1	2080004	0
+    1	2080005	0
+    1	2080006	0
+    1	2080007	0
+    1	2080008	0
+    1	2080009	0
+
