@@ -15,6 +15,6 @@ Assuming you are in the _hpg-bigdata_ folder and for a Hadoop scenario, type the
          variant  Implements different tools for working with gVCF/VCF files
 
 
-In a local scenario, you have to use the script _hpg-bigdata-local.sh_:
+In a local scenario, you have to use the script:
 
     $ build/bin/hpg-bigdata-local.sh
