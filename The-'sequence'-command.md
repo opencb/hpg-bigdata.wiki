@@ -98,7 +98,7 @@ Hadoop scenario:
 
 Example:
 
-    $ mkdir /tmp/out-fastq-stats]
+    $ mkdir /tmp/out-fastq-stats
     $ build/bin/hpg-bigdata.sh sequence stats -i /out/test.fq.avro/part-r-00000.avro -o /tmp/out-fastq-stats/ --kmers 7
     ...
     ...
