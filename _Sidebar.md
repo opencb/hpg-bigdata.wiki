@@ -10,6 +10,6 @@
 **Tutorials**
 * [[Download and Installation]]
 * [[Command Line Interface]]
-  * [[sequence]]
-  * [[_alignment_ command]]
-  * [[_variant_ command]]
+  * [[sequence command]]
+  * [[alignment command]]
+  * [[variant command]]
