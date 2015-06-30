@@ -10,8 +10,6 @@
 **Tutorials**
 * [[Download and Installation]]
 * [[Command Line Interface]]
-  * [[Convert data formats]]
-  * [[Stats]]
-  * [[NGS Aligner]]
-  * [[Coverage]]
-  * [[Index]]
+  * [[Fastq Sequence]]
+  * [[SAM/BAM Alignments]]
+  * [[VCF/gVCF Variants]]
