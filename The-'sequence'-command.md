@@ -21,7 +21,7 @@ For a local scenario, use the script _hpg-bigdata-local.sh_:
 
 ##### Sub-command: _convert_
 
-Converts FastQ files to different big data formats such as Avro and Parquet according to the GA4GH schema models. In the local scenario, only Avro is available.
+Converts FastQ files to different big data formats such as Avro according to the GA4GH schema models.
 
 Hadoop scenario:
 
