@@ -10,6 +10,6 @@
 **Tutorials**
 * [[Download and Installation]]
 * [[Command Line Interface]]
-  * [[Fastq Sequence]]
-  * [[SAM/BAM Alignments]]
-  * [[VCF/gVCF Variants]]
+  * [['sequence' command]]
+  * [['alignment' command]]
+  * [['variant' command]]
