@@ -1,8 +1,67 @@
-The 'sequence' command allo
+The 'sequence' command allows you to process FastQ sequence files both in a local scenario or in a Hadoop cluster.
+
+Assuming you are in the _hpg-bigdata_ folder, type the following command to see the available _sequence_ sub-commands for the Hadoop scenario:
+
+    $ build/bin/hpg-bigdata.sh sequence
+
+    Usage:   hpg-bigdata.sh sequence <subcommand> [options]
+
+    Subcommands:
+         convert  Converts FastQ files to different big data formats such as Avro
+         stats    Calculates different stats from sequencing data
+
+For a local scenario, use the script _hpg-bigdata-local.sh_:
+
+    $ build/bin/hpg-bigdata-local.sh sequence
+    
+    Usage:   hpg-bigdata-local.sh sequence <subcommand> [options]
+    
+    Subcommands:
+         convert  Converts FastQ files to different big data formats such as Avro
 
 
-See 
-##### _sequence_ command
+##### Sub-command: _convert_
+
+Converts FastQ files to different big data formats such as Avro and Parquet according to the GA4GH schema models. In the local scenario, only Avro is available.
+
+Hadoop scenario:
+
+    $ build/bin/hpg-bigdata.sh sequence convert -h
+    
+    Usage:   hpg-bigdata.sh sequence convert [options]
+    
+    Options:
+          -x, --compression    STRING     Accepted values: snappy, deflate, bzip2, xz, null. Default: snappy [snappy]
+          -L, --log-level      STRING     Set the level log, values: debug, info, warning, error, fatal [info]
+          -h, --help                      This parameter prints this help [false]
+              --conf           STRING     Set the configuration file [null]
+          -v, --verbose        BOOLEAN    This parameter set the level of the logging [false]
+        * -i, --input          STRING     HDFS input file in FastQ format [null]
+        * -o, --output         STRING     HDFS output file to store the FastQ sequences according to the GA4GH/Avro model [null]
+
+Example:
+
+    $ hadoop fs -mkdir /test
+    $ hadoop fs -copyFromLocal build/data/test.fq /test
+    $ hadoop fs -ls /test
+    Found 1 items
+    -rw-r--r--   1 jtarraga supergroup      29290 2015-06-30 15:52 /test/test.fq
+    $ hadoop fs -mkdir /out
+    $ build/bin/hpg-bigdata.sh sequence convert -i /test/test.fq -o /out/test.fq.avro
+    ...
+    ...
+            WRONG_REDUCE=0
+    File Input Format Counters 
+            Bytes Read=29290
+    File Output Format Counters 
+            Bytes Written=9912
+    $ hadoop fs -ls /out/test.fq.avro
+    Found 2 items
+    -rw-r--r--   1 jtarraga supergroup          0 2015-06-30 15:54 /out/test.fq.avro/_SUCCESS
+    -rw-r--r--   1 jtarraga supergroup       9912 2015-06-30 15:54 /out/test.fq.avro/part-r-00000.avro
+
+
+
 The command **sequence** allows you to process FastQ sequences.save Fastq, SAM, BAM, VCF,... files as Avro files according to the GA4GH models. You can specify a compression method, e.g., deflate, snappy, bzip2.
 The source files (Fastq, SAM, BAM...) have to be located in the local file system, on the other hand, destination files can be saved both in the local file system and in the Hadoop file system (HDFS), in the latter case, you must use the notation **hdfs://**
   
